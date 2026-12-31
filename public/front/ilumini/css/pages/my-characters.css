@@ -1,0 +1,82 @@
+
+.pz-input, .pz-text { width: 100%; padding: 14px 18px; border: 2px solid #E2DDB8; border-radius: 18px; background: #FFFEF6; color: var(--ink); font: 600 18px var(--body); }
+.pz-input:focus, .pz-text:focus { outline: none; border-color: var(--sky-deep); }
+.pz-drop { display: grid; justify-items: center; gap: 6px; padding: 24px 16px; border: 2px dashed #C9C39A; border-radius: 20px; background: #FFFEF6; text-align: center; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.pz-drop:hover, .pz-drop.drag { background: var(--sky-soft); border-color: var(--sky-deep); }
+.pz-drop svg { width: 40px; height: 40px; color: var(--sky-deep); }
+.pz-drop b { font-family: var(--display); font-size: 17px; }
+.pz-drop span { font-size: 14px; color: var(--ink-soft); }
+.pz-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pz-photo { display: flex; align-items: center; gap: 16px; }
+.pz-photo[hidden] { display: none; }
+.pz-photo img { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; }
+.pz-photo div { display: grid; gap: 4px; min-width: 0; }
+.pz-photo b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pz-link { justify-self: start; padding: 0; border: 0; background: none; color: var(--ink); font: 600 14px var(--body); text-decoration: underline; cursor: pointer; }
+.pz-agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.pz-agree input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--ink); }
+.pz-agree a { color: inherit; }
+.pz-make { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border: 0; border-radius: 40px; background: var(--sky); color: var(--ink); font: 700 16px var(--display); cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+.pz-make:hover:not(:disabled) { transform: translateY(-2px); background: var(--sky-soft); }
+.pz-make:disabled { opacity: .5; cursor: not-allowed; }
+.pz-loading { display: grid; gap: 10px; }
+.pz-loading[hidden], .pz-result[hidden] { display: none; }
+.pz-loading p { font-weight: 600; }
+.pz-bar { height: 12px; border-radius: 10px; background: #F1EDCF; overflow: hidden; }
+.pz-bar i { display: block; height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, var(--sky), var(--lilac)); transition: width .2s linear; }
+.pz-result { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.pz-result img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 5px solid var(--sky); }
+.pz-result div { display: grid; gap: 8px; }
+.pz-result h3 { font-family: var(--display); font-weight: 600; font-size: 22px; }
+.pz-result p { font-size: 14.5px; color: var(--ink-soft); }
+.pz-drop-sm { grid-auto-flow: column; justify-content: center; align-items: center; gap: 10px; padding: 14px; }
+.pz-drop-sm svg { width: 28px; height: 28px; }
+.pz-gender { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 40px; background: #F1EDCF; }
+.pz-gender label { position: relative; cursor: pointer; }
+.pz-gender input { position: absolute; inset: 0; opacity: 0; }
+.pz-gender span { display: block; padding: 9px 12px; border-radius: 40px; text-align: center; font: 700 15.5px var(--display); color: var(--ink); transition: background-color .15s ease, box-shadow .15s ease; }
+.pz-gender input:checked + span { background: var(--sky); box-shadow: 0 3px 10px rgba(20,48,59,.12); }
+.pz-gender input:focus-visible + span { outline: 3px solid var(--sky-deep); outline-offset: 2px; }
+
+.mc-body { padding-top: clamp(40px, 6vw, 72px) !important; }
+.mc-wrap { max-width: 1040px; }
+.mc-intro { text-align: center; display: grid; justify-items: center; gap: 12px; margin-bottom: clamp(28px, 4vw, 44px); }
+.mc-h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; }
+.mc-intro p { font-size: 18px; color: var(--ink-soft); max-width: 32em; }
+.mc-guest { max-width: 560px; margin: 0 auto; padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 40px); border-radius: 32px; background: #fff; box-shadow: 0 14px 34px rgba(20,48,59,.08); text-align: center; display: grid; justify-items: center; gap: 12px; }
+.mc-guest[hidden], .mc-app[hidden], .mc-back[hidden] { display: none; }
+.mc-guest-art { display: flex; margin-bottom: 6px; }
+.mc-guest-art img { width: 74px; height: 74px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 6px 14px rgba(20,48,59,.15); object-fit: cover; margin-left: -14px; }
+.mc-guest-art img:first-child { margin-left: 0; }
+.mc-guest h2 { font-size: clamp(22px, 2.6vw, 28px); }
+.mc-guest p { font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
+.mc-guest-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+.mc-outline { background: #fff !important; border: 2px solid var(--ink) !important; }
+.mc-small a { white-space: nowrap; }
+.mc-small { font-size: 14px; color: var(--ink-soft); text-align: center; }
+.mc-small a { color: var(--ink); font-weight: 600; }
+.mc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: clamp(14px, 2vw, 22px); }
+.mc-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px 18px; border-radius: 26px; background: #fff; box-shadow: 0 10px 26px rgba(20,48,59,.07); text-align: center; }
+.mc-card img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 5px solid var(--sky); }
+.mc-card h3 { font-family: var(--display); font-weight: 600; font-size: 20px; }
+.mc-card p { font-size: 14px; color: var(--ink-soft); margin-top: -4px; }
+.mc-btns { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.mc-btn { padding: 7px 14px; border: 1.5px solid var(--ink); border-radius: 20px; background: transparent; color: var(--ink); font: 600 13.5px var(--body); text-decoration: none; cursor: pointer; }
+.mc-btn.on { background: var(--lilac); border-color: var(--lilac); }
+.mc-wide { margin-top: auto; padding: 9px 18px; font-size: 14.5px; font-weight: 700; }
+.mc-ename { padding: 9px 12px !important; font-size: 16px !important; text-align: center; }
+.mc-gsel { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 30px; background: #F1EDCF; width: 100%; }
+.mc-gsel button { padding: 7px; border: 0; border-radius: 30px; background: transparent; color: var(--ink); font: 700 14px var(--display); cursor: pointer; }
+.mc-gsel button.on { background: var(--sky); }
+.mc-new { justify-content: center; border: 2.5px dashed #9fc9cc; background: transparent; box-shadow: none; min-height: 250px; }
+.mc-new button { display: grid; justify-items: center; gap: 8px; border: 0; background: none; color: var(--ink); font: 700 17px var(--display); cursor: pointer; }
+.mc-new button span { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--sky); font-size: 38px; line-height: 1; }
+.mc-back { position: fixed; inset: 0; z-index: 108; display: grid; place-items: center; padding: 16px; background: rgba(20,48,59,.45); }
+.mc-dialog { position: relative; width: min(480px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 30px clamp(18px, 4vw, 30px) 24px; border-radius: 28px; background: #FFFEEC; display: grid; gap: 12px; box-shadow: 0 24px 60px rgba(20,48,59,.3); }
+.mc-dialog h2 { font-size: 24px; text-align: center; }
+.mc-x { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--chip); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.mc-field { display: grid; gap: 6px; }
+.mc-field span { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+.mc-done { padding: 14px; border: 0; border-radius: 40px; background: var(--lilac); color: var(--ink); font: 700 16px var(--display); cursor: pointer; }
+.mc-dialog .pz-make { justify-self: stretch; justify-content: center; }
+.mc-dialog .pz-drop { position: relative; }

@@ -1,0 +1,471 @@
+/* -------------------------------------------------------------------------- */
+/*                                Falcon Button                               */
+/* -------------------------------------------------------------------------- */
+/* prettier-ignore */
+
+/* ============================================================================
+   DARK MODE OVERRIDES
+   Falcon uses --falcon-light-rgb which never changes in dark mode, so
+   bg-light, bg-white, table-light etc. stay white. We fix them all here.
+   ============================================================================ */
+
+/* ── Core backgrounds ─────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .bg-light,
+[data-bs-theme=dark] .bg-white {
+    background-color: var(--falcon-secondary-bg) !important; /* #344050 */
+}
+
+[data-bs-theme=dark] .bg-100 {
+    background-color: var(--falcon-gray-100) !important;
+}
+[data-bs-theme=dark] .bg-200 {
+    background-color: var(--falcon-gray-200) !important;
+}
+
+/* ── Card backgrounds ─────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .card {
+    background-color: var(--falcon-emphasis-bg) !important;   /* #121e2d */
+    border-color: var(--falcon-gray-300) !important;
+}
+
+/*
+ * Falcon's .bg-white and .bg-light utilities use rgba(var(--falcon-white-rgb), ...)
+ * with !important, so a direct background-color override alone can still lose in some
+ * browsers when the specificity tie-break resolves differently (e.g. inline <style> tags
+ * after the linked stylesheet).  We use TWO layers of protection:
+ *   1. Override the source RGB variables on .card-header/.card-footer so every bg-*
+ *      utility that reads those variables automatically resolves to the dark colour.
+ *   2. Keep the explicit background-color !important as a hard fallback.
+ */
+[data-bs-theme=dark] .card-header,
+[data-bs-theme=dark] .card-footer {
+    /* Layer 1 — change what .bg-white / .bg-light resolve to */
+    --falcon-white-rgb: 22, 34, 49;
+    --falcon-light-rgb: 22, 34, 49;
+    --falcon-bg-opacity: 1;
+    /* Layer 2 — direct fallback */
+    background-color: var(--falcon-tertiary-bg) !important;   /* #162231 */
+    border-color: var(--falcon-gray-300) !important;
+    color: var(--falcon-gray-800);
+}
+
+/* ── Tables ───────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .table-light,
+[data-bs-theme=dark] thead.table-light {
+    --bs-table-bg: var(--falcon-tertiary-bg);
+    --bs-table-color: var(--falcon-gray-900);
+    background-color: var(--falcon-tertiary-bg) !important;
+    color: var(--falcon-gray-900) !important;
+}
+
+[data-bs-theme=dark] .table {
+    --bs-table-border-color: var(--falcon-gray-300);
+    color: var(--falcon-gray-700);
+}
+
+[data-bs-theme=dark] .table-hover > tbody > tr:hover > * {
+    background-color: var(--falcon-gray-200);
+}
+
+[data-bs-theme=dark] .table-borderless td,
+[data-bs-theme=dark] .table-borderless th {
+    border-color: transparent;
+}
+
+/* ── Text colors ──────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .text-dark {
+    color: var(--falcon-gray-1000) !important;
+}
+
+[data-bs-theme=dark] .text-800 {
+    color: var(--falcon-gray-800) !important;
+}
+
+[data-bs-theme=dark] .text-700 {
+    color: var(--falcon-gray-700) !important;
+}
+
+[data-bs-theme=dark] .text-900 {
+    color: var(--falcon-gray-900) !important;
+}
+
+[data-bs-theme=dark] .text-1100 {
+    color: var(--falcon-gray-1100) !important;
+}
+
+[data-bs-theme=dark] .text-muted {
+    color: var(--falcon-gray-600) !important;
+}
+
+/* ── Form controls ────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .form-control,
+[data-bs-theme=dark] .form-select {
+    background-color: var(--falcon-secondary-bg);
+    border-color: var(--falcon-gray-400);
+    color: var(--falcon-gray-900);
+}
+
+[data-bs-theme=dark] .form-control:focus,
+[data-bs-theme=dark] .form-select:focus {
+    background-color: var(--falcon-secondary-bg);
+    border-color: var(--falcon-primary);
+    color: var(--falcon-gray-900);
+}
+
+[data-bs-theme=dark] .form-control::placeholder {
+    color: var(--falcon-gray-500);
+}
+
+[data-bs-theme=dark] .input-group-text {
+    background-color: var(--falcon-gray-300);
+    border-color: var(--falcon-gray-400);
+    color: var(--falcon-gray-800);
+}
+
+/* ── Navbar topbar ────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .navbar-glass {
+    background-color: rgba(var(--falcon-body-bg-rgb), 0.85) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+/* Sidebar keeps its custom bg color in dark mode (set via admin settings).
+   We just ensure all text is clearly white/visible regardless of bg color. */
+
+[data-bs-theme=dark] .navbar-vertical .navbar-brand span,
+[data-bs-theme=dark] .navbar-vertical .navbar-brand-text {
+    color: #fff !important;
+}
+
+/* All nav-link text → white */
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link,
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link .nav-link-text,
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link .nav-link-icon {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link.dropdown-indicator::after {
+    border-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Hover / focus → pure white */
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link:hover,
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link:focus {
+    color: #fff !important;
+}
+
+/* Active link → white */
+[data-bs-theme=dark] .navbar-vertical .navbar-nav .nav-item .nav-link.active {
+    color: #fff !important;
+}
+
+/* Section labels (e.g. "ECOMMERCE", "CMS") */
+[data-bs-theme=dark] .navbar-vertical .navbar-vertical-label,
+[data-bs-theme=dark] .navbar-vertical .navbar-vertical-label-wrapper .navbar-vertical-label {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Dividers between sections */
+[data-bs-theme=dark] .navbar-vertical .navbar-vertical-divider hr {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ── Dropdown menus ───────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .dropdown-menu {
+    background-color: var(--falcon-emphasis-bg);
+    border-color: var(--falcon-gray-300);
+}
+
+[data-bs-theme=dark] .dropdown-item {
+    color: var(--falcon-gray-800);
+}
+
+[data-bs-theme=dark] .dropdown-item:hover,
+[data-bs-theme=dark] .dropdown-item:focus {
+    background-color: var(--falcon-gray-200);
+    color: var(--falcon-gray-1000);
+}
+
+[data-bs-theme=dark] .dropdown-divider {
+    border-color: var(--falcon-gray-300);
+}
+
+/* ── Badges ───────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .bg-200 {
+    background-color: var(--falcon-gray-300) !important;
+}
+
+/* ── Alerts ───────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .alert-warning {
+    background-color: var(--falcon-warning-bg-subtle);
+    border-color: var(--falcon-warning-border-subtle);
+    color: var(--falcon-warning-text-emphasis);
+}
+
+[data-bs-theme=dark] .alert-info {
+    background-color: var(--falcon-info-bg-subtle);
+    border-color: var(--falcon-info-border-subtle);
+    color: var(--falcon-info-text-emphasis);
+}
+
+[data-bs-theme=dark] .alert-danger {
+    background-color: var(--falcon-danger-bg-subtle);
+    border-color: var(--falcon-danger-border-subtle);
+    color: var(--falcon-danger-text-emphasis);
+}
+
+[data-bs-theme=dark] .alert-success {
+    background-color: var(--falcon-success-bg-subtle);
+    border-color: var(--falcon-success-border-subtle);
+    color: var(--falcon-success-text-emphasis);
+}
+
+/* ── Modal ────────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .modal-content {
+    background-color: var(--falcon-emphasis-bg);
+    border-color: var(--falcon-gray-300);
+}
+
+[data-bs-theme=dark] .modal-header,
+[data-bs-theme=dark] .modal-footer {
+    border-color: var(--falcon-gray-300);
+    background-color: var(--falcon-tertiary-bg);
+}
+
+/* ── List group ───────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .list-group-item {
+    background-color: var(--falcon-emphasis-bg);
+    border-color: var(--falcon-gray-300);
+    color: var(--falcon-gray-800);
+}
+
+[data-bs-theme=dark] .list-group-item.active {
+    background-color: var(--falcon-primary);
+    border-color: var(--falcon-primary);
+}
+
+/* ── Breadcrumb ───────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .breadcrumb-item,
+[data-bs-theme=dark] .breadcrumb-item a {
+    color: var(--falcon-gray-700);
+}
+
+[data-bs-theme=dark] .breadcrumb-item.active {
+    color: var(--falcon-gray-900);
+}
+
+/* ── Select2 ──────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .select2-container--bootstrap-5 .select2-selection {
+    background-color: var(--falcon-secondary-bg) !important;
+    border-color: var(--falcon-gray-400) !important;
+    color: var(--falcon-gray-900) !important;
+}
+
+[data-bs-theme=dark] .select2-container--bootstrap-5 .select2-dropdown {
+    background-color: var(--falcon-emphasis-bg) !important;
+    border-color: var(--falcon-gray-400) !important;
+}
+
+[data-bs-theme=dark] .select2-container--bootstrap-5 .select2-results__option {
+    color: var(--falcon-gray-800) !important;
+}
+
+[data-bs-theme=dark] .select2-container--bootstrap-5 .select2-results__option--highlighted {
+    background-color: var(--falcon-primary-bg-subtle) !important;
+    color: var(--falcon-primary) !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] ::-webkit-scrollbar-track {
+    background: var(--falcon-gray-200);
+}
+
+[data-bs-theme=dark] ::-webkit-scrollbar-thumb {
+    background: var(--falcon-gray-400);
+}
+
+[data-bs-theme=dark] ::-webkit-scrollbar-thumb:hover {
+    background: var(--falcon-gray-500);
+}
+
+/* ── Border utilities ─────────────────────────────────────────────────────── */
+[data-bs-theme=dark] .border,
+[data-bs-theme=dark] .border-top,
+[data-bs-theme=dark] .border-bottom,
+[data-bs-theme=dark] .border-200 {
+    border-color: var(--falcon-gray-300) !important;
+}
+
+/* ── Misc ─────────────────────────────────────────────────────────────────── */
+[data-bs-theme=dark] hr {
+    border-color: var(--falcon-gray-300);
+}
+
+[data-bs-theme=dark] .simplebar-scrollbar::before {
+    background: var(--falcon-gray-400);
+}
+
+[data-bs-theme=dark] code {
+    color: var(--falcon-info-text-emphasis);
+}
+
+/* ============================================================================
+   DARK MODE — TEXT VISIBILITY BOOST
+   text-300/400/500/600 are too dim on dark backgrounds (#5e6e82 on #0b1727).
+   Remap to higher-contrast equivalents.
+   ============================================================================ */
+
+[data-bs-theme=dark] .text-300 { color: var(--falcon-gray-600) !important; }
+[data-bs-theme=dark] .text-400 { color: var(--falcon-gray-700) !important; }
+[data-bs-theme=dark] .text-500 { color: var(--falcon-gray-700) !important; }
+[data-bs-theme=dark] .text-600 { color: var(--falcon-gray-800) !important; }
+
+/* Headings → near white */
+[data-bs-theme=dark] h1, [data-bs-theme=dark] h2,
+[data-bs-theme=dark] h3, [data-bs-theme=dark] h4,
+[data-bs-theme=dark] h5, [data-bs-theme=dark] h6,
+[data-bs-theme=dark] .h1, [data-bs-theme=dark] .h2,
+[data-bs-theme=dark] .h3, [data-bs-theme=dark] .h4,
+[data-bs-theme=dark] .h5, [data-bs-theme=dark] .h6 {
+    color: var(--falcon-gray-1000) !important;
+}
+
+/* Table headers */
+[data-bs-theme=dark] th,
+[data-bs-theme=dark] thead th {
+    color: var(--falcon-gray-900) !important;
+}
+
+/* Form labels */
+[data-bs-theme=dark] label,
+[data-bs-theme=dark] .form-label,
+[data-bs-theme=dark] .col-form-label {
+    color: var(--falcon-gray-900) !important;
+}
+
+/* Body reading text */
+[data-bs-theme=dark] body {
+    color: var(--falcon-gray-800) !important;
+}
+
+/* Small / helper text */
+[data-bs-theme=dark] small,
+[data-bs-theme=dark] .small,
+[data-bs-theme=dark] .fs-11,
+[data-bs-theme=dark] .fs-10 {
+    color: var(--falcon-gray-700) !important;
+}
+
+/* Bold text in cards */
+[data-bs-theme=dark] .fw-bold,
+[data-bs-theme=dark] .fw-semi-bold {
+    color: var(--falcon-gray-1000) !important;
+}
+
+/* td / li default text */
+[data-bs-theme=dark] td,
+[data-bs-theme=dark] .table td {
+    color: var(--falcon-gray-800);
+}
+
+/* nav links in topbar */
+[data-bs-theme=dark] .navbar-glass .nav-link {
+    color: var(--falcon-gray-900) !important;
+}
+
+/* Select2 */
+[data-bs-theme=dark] .select2-selection__rendered {
+    color: var(--falcon-gray-900) !important;
+}
+
+/* Placeholders */
+[data-bs-theme=dark] input::placeholder,
+[data-bs-theme=dark] textarea::placeholder {
+    color: var(--falcon-gray-500) !important;
+}
+
+/* Brand colors stay as-is */
+[data-bs-theme=dark] .text-primary { color: var(--falcon-primary) !important; }
+[data-bs-theme=dark] .text-success { color: var(--falcon-success) !important; }
+[data-bs-theme=dark] .text-danger  { color: var(--falcon-danger)  !important; }
+[data-bs-theme=dark] .text-warning { color: var(--falcon-warning) !important; }
+[data-bs-theme=dark] .text-info    { color: var(--falcon-info)    !important; }
+
+/*# sourceMappingURL=user.css.map */
+
+/* -------------------------------------------------------------------------- */
+/*                    Summernote WYSIWYG editor (dark theme)                  */
+/* -------------------------------------------------------------------------- */
+[data-bs-theme=dark] .note-editor.note-frame {
+    border-color: var(--falcon-border-color);
+}
+
+[data-bs-theme=dark] .note-editor.note-frame .note-toolbar,
+[data-bs-theme=dark] .note-editor.note-frame .note-statusbar {
+    background-color: var(--falcon-emphasis-bg);
+    border-color: var(--falcon-border-color);
+}
+
+[data-bs-theme=dark] .note-editor.note-frame .note-editing-area .note-editable {
+    background-color: var(--falcon-emphasis-bg);
+    color: #fff !important;
+    caret-color: #fff;
+}
+
+[data-bs-theme=dark] .note-editor.note-frame .note-editing-area .note-editable > * {
+    color: inherit !important;
+}
+
+[data-bs-theme=dark] .note-editor.note-frame .note-editing-area .note-editable[placeholder]:empty:before {
+    color: var(--falcon-body-color);
+}
+
+[data-bs-theme=dark] .note-editor .note-btn {
+    background-color: transparent;
+    border-color: var(--falcon-border-color);
+    color: var(--falcon-emphasis-color);
+}
+
+[data-bs-theme=dark] .note-editor .note-btn:hover,
+[data-bs-theme=dark] .note-editor .note-btn.active,
+[data-bs-theme=dark] .note-editor .note-btn:focus {
+    background-color: var(--falcon-secondary-bg);
+    color: var(--falcon-emphasis-color);
+}
+
+[data-bs-theme=dark] .note-editor .note-current-fontname,
+[data-bs-theme=dark] .note-editor .note-current-fontsize,
+[data-bs-theme=dark] .note-editor .note-icon-caret,
+[data-bs-theme=dark] .note-editor .note-para .note-dropdown-menu,
+[data-bs-theme=dark] .note-editor .note-style .dropdown-item {
+    color: var(--falcon-emphasis-color);
+}
+
+[data-bs-theme=dark] .note-editor .dropdown-menu,
+[data-bs-theme=dark] .note-editor .note-dropdown-menu,
+[data-bs-theme=dark] .note-editor .note-color-palette {
+    background-color: var(--falcon-dropdown-bg-global);
+    border-color: var(--falcon-border-color);
+}
+
+[data-bs-theme=dark] .note-editor .dropdown-menu .dropdown-item,
+[data-bs-theme=dark] .note-editor .note-dropdown-menu a,
+[data-bs-theme=dark] .note-editor .note-dropdown-item {
+    color: var(--falcon-emphasis-color);
+}
+
+[data-bs-theme=dark] .note-editor .dropdown-menu .dropdown-item:hover,
+[data-bs-theme=dark] .note-editor .note-dropdown-menu a:hover {
+    background-color: var(--falcon-secondary-bg);
+}
+
+[data-bs-theme=dark] .note-editor .note-placeholder {
+    color: var(--falcon-body-color);
+}
+
+[data-bs-theme=dark] .note-editor .note-popover .popover-content,
+[data-bs-theme=dark] .note-editor .note-toolbar-wrapper {
+    background-color: var(--falcon-emphasis-bg);
+    border-color: var(--falcon-border-color);
+}

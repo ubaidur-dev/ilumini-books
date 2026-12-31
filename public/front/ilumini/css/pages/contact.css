@@ -1,0 +1,39 @@
+
+
+
+
+
+.contact-body { padding-top: clamp(44px, 6vw, 80px) !important; padding-bottom: clamp(56px, 7vw, 96px) !important; }
+.contact-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 80px); align-items: start; max-width: 1080px; }
+.story-h1 { font-size: clamp(38px, 4.6vw, 58px); line-height: 1.05; }
+.magic { position: relative; white-space: nowrap; }
+.magic::after { content: ""; position: absolute; left: -2%; right: -6%; bottom: -.12em; height: .22em; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12c20-10 34 6 54-2s34-10 52 0 34 8 52-2 30-6 36 0' fill='none' stroke='%23C786B4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E"); z-index: -1; }
+.contact-intro { display: grid; gap: 16px; }
+.contact-open { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; margin-top: 6px; }
+.contact-lead { font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+.contact-info { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
+.contact-info li { display: flex; align-items: center; gap: 14px; }
+.ci-icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; background: var(--sky); color: var(--ink); }
+.ci-icon svg { width: 24px; height: 24px; }
+.contact-info b { display: block; font-family: var(--display); font-weight: 600; font-size: 16px; }
+.contact-info a, .contact-info span:not(.ci-icon) { font-size: 16.5px; color: var(--ink-soft); }
+.contact-info a { text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.contact-form { display: grid; gap: 16px; padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: #fff; box-shadow: 0 12px 30px rgba(20,48,59,.1); }
+.contact-form h2 { font-size: clamp(22px, 2vw, 26px); margin-bottom: 4px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cf-field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.cf-field em { font-style: normal; font-weight: 500; color: var(--ink-soft); }
+.cf-field input, .cf-field textarea { width: 100%; padding: 13px 16px; border: 2px solid #d8e6e8; border-radius: 16px; background: #FFFEF6; font: 500 16px var(--body); color: var(--ink); resize: vertical; transition: border-color .15s ease; }
+.cf-field input:focus, .cf-field textarea:focus { outline: none; border-color: var(--sky-deep); }
+.contact-form .pill { justify-self: start; padding: 14px 30px; }
+.cf-status { font-size: 15px; color: var(--ink-soft); min-height: 1.2em; }
+.foot a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--lilac); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 860px) { .contact-wrap { grid-template-columns: minmax(0, 1fr); } .contact-intro { text-align: center; justify-items: center; } .contact-info { text-align: left; } }
+@media (max-width: 480px) { .cf-row { grid-template-columns: 1fr; } .contact-form .pill { justify-self: stretch; } }
+
+
+.site-head { filter: drop-shadow(0 4px 4px rgba(20,48,59,.07)); }
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 16px; pointer-events: none; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FEFDD7' d='M0 0h1440v6c-60 0-120 8-180 8s-120-8-180-8-120 8-180 8-120-8-180-8-120 8-180 8-120-8-180-8-120 8-180 8S60 6 0 6Z'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) { .site-head::after { height: 11px; } }
+.site-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 8px; pointer-events: none; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FEFDD7' d='M0 16h1440v-6c-90 0-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6Z'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) { .site-head::before { height: 6px; } }

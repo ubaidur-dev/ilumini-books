@@ -1,0 +1,8 @@
+
+
+
+
+
+.sh-text ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.sh-text li { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
+.sh-date { font-size: 15px !important; color: var(--ink-soft); }

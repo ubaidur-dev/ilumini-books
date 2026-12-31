@@ -1,0 +1,46 @@
+
+
+
+
+
+
+.how-steps { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: clamp(14px, 2vw, 30px) !important; }
+.how-step:not(:last-child)::after { right: calc(-1 * clamp(14px, 2vw, 30px) / 2 - 14px) !important; }
+@media (max-width: 1100px) { .how-steps { display: flex !important; flex-wrap: wrap; justify-content: center; row-gap: 36px !important; } .how-step { flex: 0 1 calc(33.333% - 30px); } .how-step::after { display: none; } }
+@media (max-width: 640px) { .how-step { flex-basis: calc(50% - 14px); } }
+
+
+.how-sub { font-size: 18px; color: var(--ink-soft); max-width: 32em; margin: 10px auto 0; }
+.how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.how-vis { margin: 0; display: grid; justify-items: center; gap: 26px; padding: clamp(26px, 4vw, 44px) clamp(18px, 3vw, 34px); border-radius: 32px; background: #fff; box-shadow: 0 14px 34px rgba(20,48,59,.08); }
+.how-pair { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 22px); width: 100%; }
+.how-face { display: grid; justify-items: center; gap: 12px; flex: 1 1 0; min-width: 0; }
+.how-face img { width: 100%; max-width: 220px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid var(--butter-deep); }
+.how-face.is-char img { border-color: var(--sky); }
+.how-face figcaption { font-family: var(--display); font-weight: 600; font-size: 17px; }
+.how-arrow { flex: none; width: 40px; color: var(--lilac); }
+.how-arrow svg { width: 100%; display: block; }
+.how-grid .how-steps { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; }
+.how-grid .how-step { display: grid !important; grid-template-columns: 64px 1fr; grid-template-rows: auto auto; column-gap: 16px; row-gap: 2px; align-items: center; justify-items: start; text-align: left; flex: none !important; padding: 12px 18px 12px 12px; border-radius: 22px; background: rgba(255,255,255,.55); }
+.how-grid .how-step::after { display: none !important; }
+.how-grid .how-icon { grid-row: 1 / 3; width: 64px; height: 64px; margin: 0; }
+.how-grid .how-icon svg { width: 34px; height: 34px; }
+.how-grid .how-num { width: 24px; height: 24px; font-size: 12px; line-height: 24px; top: -4px; right: -6px; }
+.how-grid .how-step h3 { font-size: 17.5px; align-self: end; }
+.how-grid .how-step p { font-size: 15px; max-width: none; align-self: start; }
+@media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; } .how-vis { max-width: 520px; width: 100%; margin-inline: auto; } }
+@media (max-width: 480px) { .how-arrow { width: 28px; } .how-face figcaption { font-size: 15px; } .how-face img { border-width: 4px; } }
+
+
+.site-head { filter: drop-shadow(0 4px 4px rgba(20,48,59,.07)); }
+.site-head::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 16px; pointer-events: none; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FEFDD7' d='M0 0h1440v6c-60 0-120 8-180 8s-120-8-180-8-120 8-180 8-120-8-180-8-120 8-180 8-120-8-180-8-120 8-180 8S60 6 0 6Z'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) { .site-head::after { height: 11px; } }
+.site-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 8px; pointer-events: none; background: no-repeat center / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 16' preserveAspectRatio='none'%3E%3Cpath fill='%23FEFDD7' d='M0 16h1440v-6c-90 0-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6s-90-6-180-6s-90 6-180 6Z'/%3E%3C/svg%3E"); }
+@media (max-width: 640px) { .site-head::before { height: 6px; } }
+
+
+.crow-item { display: flex !important; flex-direction: column; align-items: center; height: 100%; }
+.crow-item .crow-link { margin-top: auto; }
+.crow-item p { margin-bottom: 4px; }
+
+[data-pair-photo], [data-pair-char] { transition: opacity .35s ease; }

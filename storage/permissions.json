@@ -1,0 +1,192 @@
+{
+    "Dashboard": {
+        "group": "general",
+        "module_name": "Dashboard",
+        "permissions": [
+            "view_dashboard"
+        ]
+    },
+    "Calendar": {
+        "group": "general",
+        "module_name": "Calendar",
+        "permissions": [
+            "view_calendar"
+        ]
+    },
+    "Permission": {
+        "group": "user management",
+        "module_name": "Permissions",
+        "permissions": [
+            "view_permission",
+            "create_permission",
+            "update_permission",
+            "delete_permission"
+        ]
+    },
+    "Role": {
+        "group": "user management",
+        "module_name": "Roles",
+        "permissions": [
+            "view_role",
+            "create_role",
+            "update_role",
+            "delete_role"
+        ]
+    },
+    "User": {
+        "group": "user management",
+        "module_name": "Users",
+        "permissions": [
+            "view_user",
+            "create_user",
+            "update_user",
+            "delete_user"
+        ]
+    },
+    "Page": {
+        "group": "cms builder",
+        "module_name": "Pages",
+        "permissions": [
+            "view_page",
+            "create_page",
+            "update_page",
+            "delete_page"
+        ]
+    },
+    "CmsPage": {
+        "group": "cms builder",
+        "module_name": "CMS Page Content",
+        "permissions": [
+            "view_cmspage",
+            "update_cmspage"
+        ]
+    },
+    "ListableSection": {
+        "group": "cms builder",
+        "module_name": "Listable Section Items",
+        "permissions": [
+            "view_listablesection",
+            "create_listablesection",
+            "update_listablesection",
+            "delete_listablesection"
+        ]
+    },
+    "DataManagement": {
+        "group": "cms builder",
+        "module_name": "Data Management",
+        "permissions": [
+            "import_data",
+            "export_data",
+            "bulk_delete_data"
+        ]
+    },
+    "Setting": {
+        "group": "settings",
+        "module_name": "Settings",
+        "permissions": [
+            "view_setting",
+            "update_setting"
+        ]
+    },
+    "ProfileSetting": {
+        "group": "settings",
+        "module_name": "Profile Settings",
+        "permissions": [
+            "view_profilesetting",
+            "update_profilesetting"
+        ]
+    },
+    "ExportLog": {
+        "group": "data management",
+        "module_name": "Export Logs",
+        "permissions": [
+            "view_exportlog",
+            "create_exportlog",
+            "delete_exportlog"
+        ]
+    },
+    "ImportLog": {
+        "group": "data management",
+        "module_name": "Import Logs",
+        "permissions": [
+            "view_importlog",
+            "create_importlog"
+        ]
+    },
+    "ActivityLog": {
+        "group": "activity logs",
+        "module_name": "Activity Logs",
+        "permissions": [
+            "view_activitylog"
+        ]
+    },
+    "DashboardCards": {
+        "group": "dashboard",
+        "module_name": "Cards",
+        "permissions": [
+            "view_dashboard_revenue",
+            "view_dashboard_orders",
+            "view_dashboard_products",
+            "view_dashboard_suppliers",
+            "view_dashboard_pending_orders",
+            "view_dashboard_purchases",
+            "view_dashboard_users",
+            "view_dashboard_website_pages",
+            "view_dashboard_forecast_week",
+            "view_dashboard_forecast_month",
+            "view_dashboard_recent_orders",
+            "view_dashboard_recent_purchases"
+        ]
+    },
+    "DashboardCharts": {
+        "group": "dashboard",
+        "module_name": "Charts",
+        "permissions": [
+            "view_dashboard_revenue_chart",
+            "view_dashboard_status_chart",
+            "view_dashboard_top_products_chart",
+            "view_dashboard_category_chart",
+            "view_dashboard_new_users"
+        ]
+    },
+    "DashboardAiFeatures": {
+        "group": "dashboard",
+        "module_name": "AI Features",
+        "permissions": [
+            "view_dashboard_forecast_chart",
+            "view_dashboard_reorder_predictions",
+            "view_ai_insight"
+        ]
+    },
+    "FeatureSetting": {
+        "group": "settings",
+        "module_name": "Feature Settings",
+        "permissions": [
+            "view_featuresetting",
+            "update_featuresetting"
+        ]
+    },
+    "AiInsight": {
+        "group": "dashboard",
+        "module_name": "AI Product Insights",
+        "permissions": [
+            "view_ai_insight"
+        ]
+    },
+    "Invoice": {
+        "group": "ecommerce",
+        "module_name": "Invoice Generation",
+        "permissions": [
+            "view_invoice",
+            "create_invoice"
+        ]
+    },
+    "Order": {
+        "group": "ecommerce",
+        "module_name": "Orders",
+        "permissions": [
+            "view_order",
+            "create_order"
+        ]
+    }
+}
